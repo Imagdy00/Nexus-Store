@@ -1,0 +1,80 @@
+<!-- 1. Hero Section (البانر الرئيسي) -->
+<div class="position-relative overflow-hidden" style="margin-top: 80px; height: 75vh; background: url('https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1920&auto=format&fit=crop') center center/cover no-repeat;">
+
+    <div class="position-absolute w-100 h-100 top-0 start-0" style="background-color: rgba(0, 0, 0, 0.5);"></div>
+
+    <div class="container h-100 d-flex flex-column justify-content-center align-items-center position-relative z-1 text-center">
+        <span class="badge bg-primary px-3 py-2 mb-4 fs-6 rounded-pill text-uppercase" style="letter-spacing: 2px;">New Collection 2026</span>
+        <h1 class="display-2 fw-bolder text-white mb-3 shadow-sm">Elevate Your Style</h1>
+        <p class="lead text-white-50 mb-5 fs-4 w-75">Discover the ultimate destination for premium sneakers and apparel. Step into the future of fashion with NEXUS.</p>
+
+        <div class="d-flex gap-3">
+            <button routerLink="/shop" class="btn btn-primary btn-lg px-5 py-3 rounded-pill fw-bold shadow-lg" style="transition: transform 0.3s;">
+                Shop Now <i class="bi bi-arrow-right ms-2"></i>
+            </button>
+            <button routerLink="/shop" class="btn btn-outline-light btn-lg px-5 py-3 rounded-pill fw-bold shadow-lg">
+                Explore Brands
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- 2. Features Section (مميزات الموقع) -->
+<div class="bg-white py-5 border-bottom shadow-sm position-relative" style="z-index: 2; margin-top: -30px; border-radius: 30px 30px 0 0;">
+    <div class="container">
+        <div class="row g-4 text-center">
+            <div class="col-md-3 col-sm-6">
+                <i class="bi bi-truck text-primary display-5 mb-3 d-block"></i>
+                <h6 class="fw-bold">Free Shipping</h6>
+                <p class="text-muted small mb-0">On all orders over $100</p>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <i class="bi bi-arrow-return-left text-primary display-5 mb-3 d-block"></i>
+                <h6 class="fw-bold">30 Days Return</h6>
+                <p class="text-muted small mb-0">No questions asked</p>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <i class="bi bi-shield-check text-primary display-5 mb-3 d-block"></i>
+                <h6 class="fw-bold">Secure Payment</h6>
+                <p class="text-muted small mb-0">100% secure checkout</p>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <i class="bi bi-headset text-primary display-5 mb-3 d-block"></i>
+                <h6 class="fw-bold">24/7 Support</h6>
+                <p class="text-muted small mb-0">Dedicated support</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 3. Categories Section (تسوق بالفئة) -->
+<div class="container py-5 my-5">
+    <div class="text-center mb-5">
+        <h6 class="text-primary fw-bold text-uppercase" style="letter-spacing: 2px;">Trending</h6>
+        <h2 class="display-6 fw-bold">Shop by Category</h2>
+    </div>
+
+    <!-- لو الفئات لسه متحملتش -->
+    <div *ngIf="categories.length === 0" class="text-center">
+        <div class="spinner-grow text-primary" role="status"></div>
+    </div>
+
+    <!-- عرض كروت الفئات -->
+    <div class="row g-4 justify-content-center" *ngIf="categories.length > 0">
+        <div class="col-md-4 col-sm-6" *ngFor="let cat of categories">
+            <!-- التعديل الجوهري هنا: بنبعت parameter اسمه category وقيمته هو الـ id -->
+            <div class="card bg-dark text-white border-0 rounded-4 overflow-hidden shadow-sm" style="height: 300px; cursor: pointer;"
+                 [routerLink]="['/shop']" [queryParams]="{category: cat.id}">
+
+                <img *ngIf="cat.name.toLowerCase() === 'shoes'" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=800&auto=format&fit=crop" class="card-img h-100" style="object-fit: cover; opacity: 0.6;" alt="Shoes">
+                <img *ngIf="cat.name.toLowerCase() === 'clothes'" src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80&w=800&auto=format&fit=crop" class="card-img h-100" style="object-fit: cover; opacity: 0.6;" alt="Clothes">
+                <img *ngIf="cat.name.toLowerCase() !== 'shoes' && cat.name.toLowerCase() !== 'clothes'" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=800&auto=format&fit=crop" class="card-img h-100" style="object-fit: cover; opacity: 0.6;" alt="Other">
+
+                <div class="card-img-overlay d-flex flex-column justify-content-center align-items-center" style="background: rgba(0,0,0,0.3); transition: all 0.3s;" onmouseover="this.style.background='rgba(0,0,0,0.1)'" onmouseout="this.style.background='rgba(0,0,0,0.3)'">
+                    <h3 class="card-title fw-bolder display-6 text-uppercase" style="letter-spacing: 2px;">{{cat.name}}</h3>
+                    <p class="card-text fw-medium">View Collection</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

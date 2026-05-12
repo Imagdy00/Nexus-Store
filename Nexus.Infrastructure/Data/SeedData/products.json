@@ -1,0 +1,58 @@
+﻿[
+  {
+    "Name": "Nike Air Max",
+    "Description": "Running shoes",
+    "Price": 1200,
+    "PictureUrl": "images/products/shoes-1.png",
+    "BrandId": 1,
+    "CategoryId": 1
+  },
+  {
+    "Name": "Adidas T-Shirt",
+    "Description": "Cotton shirt",
+    "Price": 500,
+    "PictureUrl": "images/products/cloth-1.png",
+    "BrandId": 2,
+    "CategoryId": 2
+  },
+  {
+    "Name": "Puma RS-X",
+    "Description": "Stylish sneakers",
+    "Price": 1500,
+    "PictureUrl": "images/products/shoes-2.png",
+    "BrandId": 3,
+    "CategoryId": 1
+  },
+  {
+    "Name": "Nike Joyride",
+    "Description": "Very comfortable",
+    "Price": 2200,
+    "PictureUrl": "images/products/shoes-3.png",
+    "BrandId": 1,
+    "CategoryId": 1
+  },
+  {
+    "Name": "Adidas UltraBoost",
+    "Description": "Premium running",
+    "Price": 3500,
+    "PictureUrl": "images/products/shoes-4.png",
+    "BrandId": 2,
+    "CategoryId": 1
+  },
+  {
+    "Name": "Nike Sportswear",
+    "Description": "Daily wear",
+    "Price": 800,
+    "PictureUrl": "images/products/cloth-2.png",
+    "BrandId": 1,
+    "CategoryId": 2
+  },
+  {
+    "Name": "Puma Essential",
+    "Description": "Basic hoodie",
+    "Price": 900,
+    "PictureUrl": "images/products/cloth-3.png",
+    "BrandId": 3,
+    "CategoryId": 2
+  }
+]

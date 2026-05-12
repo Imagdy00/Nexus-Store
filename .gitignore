@@ -1,0 +1,13 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+/Nexus.API/appsettings.json
+
+# Angular
+dist/
+node_modules/
+.angular/
+.sass-cache/

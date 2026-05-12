@@ -1,0 +1,216 @@
+2026-05-03 09:02:22.886 +03:00 [INF] Nexus API is starting up...
+2026-05-03 09:02:26.550 +03:00 [WRN] No store type was specified for the decimal property 'Subtotal' on entity type 'Order'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-03 09:02:27.859 +03:00 [INF] Executed DbCommand (22ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-03 09:02:27.900 +03:00 [INF] Executed DbCommand (24ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-05-03 09:02:27.907 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-03 09:02:27.911 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-05-03 09:02:27.929 +03:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2026-05-03 09:02:27.947 +03:00 [INF] No migrations were applied. The database is already up to date.
+2026-05-03 09:02:28.166 +03:00 [INF] Executed DbCommand (68ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Brands] AS [b]) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-05-03 09:02:28.177 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Categories] AS [c]) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-05-03 09:02:28.185 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Products] AS [p]) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-05-03 09:02:28.283 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-03 09:02:28.291 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-05-03 09:02:28.295 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-03 09:02:28.297 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-05-03 09:02:28.335 +03:00 [INF] Executed DbCommand (34ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2026-05-03 09:02:28.339 +03:00 [INF] No migrations were applied. The database is already up to date.
+2026-05-03 09:02:28.372 +03:00 [INF] User profile is available. Using 'C:\Users\20111\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-03 09:02:28.682 +03:00 [INF] Now listening on: https://localhost:7124
+2026-05-03 09:02:28.683 +03:00 [INF] Now listening on: http://localhost:5174
+2026-05-03 09:02:28.759 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-03 09:02:28.761 +03:00 [INF] Hosting environment: Development
+2026-05-03 09:02:28.762 +03:00 [INF] Content root path: E:\Nexus .NET Project\NexusSolution\Nexus.API
+2026-05-03 09:02:30.488 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7124/swagger/index.html - null null
+2026-05-03 09:02:30.717 +03:00 [INF] HTTP GET /swagger/index.html responded 200 in 67.1289 ms
+2026-05-03 09:02:30.723 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7124/swagger/index.html - 200 null text/html;charset=utf-8 252.7118ms
+2026-05-03 09:02:30.754 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7124/_vs/browserLink - null null
+2026-05-03 09:02:30.754 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7124/_framework/aspnetcore-browser-refresh.js - null null
+2026-05-03 09:02:30.792 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7124/_framework/aspnetcore-browser-refresh.js - 200 16503 application/javascript; charset=utf-8 38.7155ms
+2026-05-03 09:02:30.836 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7124/_vs/browserLink - 200 null text/javascript; charset=UTF-8 82.9599ms
+2026-05-03 09:02:30.884 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7124/swagger/v1/swagger.json - null null
+2026-05-03 09:02:30.916 +03:00 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 27.3067 ms
+2026-05-03 09:02:30.924 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7124/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 41.1553ms
+2026-05-03 11:27:28.427 +03:00 [INF] Nexus API is starting up...
+2026-05-03 11:27:37.661 +03:00 [WRN] No store type was specified for the decimal property 'Subtotal' on entity type 'Order'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-05-03 11:27:40.928 +03:00 [INF] Executed DbCommand (90ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-03 11:27:40.987 +03:00 [INF] Executed DbCommand (34ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-05-03 11:27:40.997 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-03 11:27:41.011 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-05-03 11:27:41.873 +03:00 [INF] Executed DbCommand (841ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2026-05-03 11:27:41.912 +03:00 [INF] No migrations were applied. The database is already up to date.
+2026-05-03 11:27:42.547 +03:00 [INF] Executed DbCommand (49ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Brands] AS [b]) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-05-03 11:27:42.563 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Categories] AS [c]) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-05-03 11:27:42.577 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Products] AS [p]) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-05-03 11:27:42.909 +03:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-03 11:27:42.924 +03:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-05-03 11:27:42.931 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-03 11:27:42.942 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-05-03 11:27:43.082 +03:00 [INF] Executed DbCommand (129ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2026-05-03 11:27:43.087 +03:00 [INF] No migrations were applied. The database is already up to date.
+2026-05-03 11:27:43.128 +03:00 [INF] User profile is available. Using 'C:\Users\20111\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-03 11:27:43.580 +03:00 [INF] Now listening on: https://localhost:7124
+2026-05-03 11:27:43.582 +03:00 [INF] Now listening on: http://localhost:5174
+2026-05-03 11:27:43.707 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-03 11:27:43.709 +03:00 [INF] Hosting environment: Development
+2026-05-03 11:27:43.711 +03:00 [INF] Content root path: E:\Nexus .NET Project\NexusSolution\Nexus.API
+2026-05-03 11:27:44.032 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7124/api/products - null null
+2026-05-03 11:27:44.131 +03:00 [INF] CORS policy execution successful.
+2026-05-03 11:27:44.311 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7124/api/products - null null
+2026-05-03 11:27:44.321 +03:00 [INF] CORS policy execution successful.
+2026-05-03 11:27:46.645 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7124/swagger/index.html - null null
+2026-05-03 11:27:49.130 +03:00 [INF] HTTP GET /swagger/index.html responded 200 in 711.8116 ms
+2026-05-03 11:27:49.145 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7124/swagger/index.html - 200 null text/html;charset=utf-8 2499.2935ms
+2026-05-03 11:27:49.194 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7124/_framework/aspnetcore-browser-refresh.js - null null
+2026-05-03 11:27:49.205 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7124/_vs/browserLink - null null
+2026-05-03 11:27:49.222 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7124/_framework/aspnetcore-browser-refresh.js - 200 16503 application/javascript; charset=utf-8 28.5325ms
+2026-05-03 11:27:49.453 +03:00 [INF] Executing endpoint 'Nexus.API.Controllers.ProductsController.GetProducts (Nexus.API)'
+2026-05-03 11:27:49.455 +03:00 [INF] Executing endpoint 'Nexus.API.Controllers.ProductsController.GetProducts (Nexus.API)'
+2026-05-03 11:27:49.470 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7124/_vs/browserLink - 200 null text/javascript; charset=UTF-8 265.1798ms
+2026-05-03 11:27:49.536 +03:00 [INF] Route matched with {action = "GetProducts", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Nexus.API.Helpers.Pagination`1[Nexus.API.Dtos.ProductToReturnDto]]] GetProducts(Nexus.Domain.Specifications.ProductSpecParams) on controller Nexus.API.Controllers.ProductsController (Nexus.API).
+2026-05-03 11:27:49.536 +03:00 [INF] Route matched with {action = "GetProducts", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Nexus.API.Helpers.Pagination`1[Nexus.API.Dtos.ProductToReturnDto]]] GetProducts(Nexus.Domain.Specifications.ProductSpecParams) on controller Nexus.API.Controllers.ProductsController (Nexus.API).
+2026-05-03 11:27:49.560 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7124/swagger/v1/swagger.json - null null
+2026-05-03 11:27:49.606 +03:00 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 37.9309 ms
+2026-05-03 11:27:49.616 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7124/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 56.911ms
+2026-05-03 11:27:49.851 +03:00 [WRN] You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-05-03 11:27:51.871 +03:00 [INF] Executed DbCommand (123ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Products] AS [p]
+2026-05-03 11:27:52.115 +03:00 [INF] Executed DbCommand (82ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Products] AS [p]
+2026-05-03 11:27:52.926 +03:00 [INF] Executed DbCommand (630ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[BrandId], [t].[CategoryId], [t].[CreatedAt], [t].[CreatedBy], [t].[Description], [t].[IsDeleted], [t].[LastModifiedAt], [t].[LastModifiedBy], [t].[Name], [t].[PictureUrl], [t].[Price], [b].[Id], [b].[CreatedAt], [b].[CreatedBy], [b].[IsDeleted], [b].[LastModifiedAt], [b].[LastModifiedBy], [b].[Name], [c].[Id], [c].[CreatedAt], [c].[CreatedBy], [c].[Description], [c].[IsDeleted], [c].[LastModifiedAt], [c].[LastModifiedBy], [c].[Name]
+FROM (
+    SELECT [p].[Id], [p].[BrandId], [p].[CategoryId], [p].[CreatedAt], [p].[CreatedBy], [p].[Description], [p].[IsDeleted], [p].[LastModifiedAt], [p].[LastModifiedBy], [p].[Name], [p].[PictureUrl], [p].[Price]
+    FROM [Products] AS [p]
+    ORDER BY [p].[Name]
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+INNER JOIN [Brands] AS [b] ON [t].[BrandId] = [b].[Id]
+INNER JOIN [Categories] AS [c] ON [t].[CategoryId] = [c].[Id]
+ORDER BY [t].[Name]
+2026-05-03 11:27:52.926 +03:00 [INF] Executed DbCommand (630ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[BrandId], [t].[CategoryId], [t].[CreatedAt], [t].[CreatedBy], [t].[Description], [t].[IsDeleted], [t].[LastModifiedAt], [t].[LastModifiedBy], [t].[Name], [t].[PictureUrl], [t].[Price], [b].[Id], [b].[CreatedAt], [b].[CreatedBy], [b].[IsDeleted], [b].[LastModifiedAt], [b].[LastModifiedBy], [b].[Name], [c].[Id], [c].[CreatedAt], [c].[CreatedBy], [c].[Description], [c].[IsDeleted], [c].[LastModifiedAt], [c].[LastModifiedBy], [c].[Name]
+FROM (
+    SELECT [p].[Id], [p].[BrandId], [p].[CategoryId], [p].[CreatedAt], [p].[CreatedBy], [p].[Description], [p].[IsDeleted], [p].[LastModifiedAt], [p].[LastModifiedBy], [p].[Name], [p].[PictureUrl], [p].[Price]
+    FROM [Products] AS [p]
+    ORDER BY [p].[Name]
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+INNER JOIN [Brands] AS [b] ON [t].[BrandId] = [b].[Id]
+INNER JOIN [Categories] AS [c] ON [t].[CategoryId] = [c].[Id]
+ORDER BY [t].[Name]
+2026-05-03 11:27:53.330 +03:00 [INF] Executing OkObjectResult, writing value of type 'Nexus.API.Helpers.Pagination`1[[Nexus.API.Dtos.ProductToReturnDto, Nexus.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-05-03 11:27:53.330 +03:00 [INF] Executing OkObjectResult, writing value of type 'Nexus.API.Helpers.Pagination`1[[Nexus.API.Dtos.ProductToReturnDto, Nexus.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-05-03 11:27:53.344 +03:00 [INF] Executed action Nexus.API.Controllers.ProductsController.GetProducts (Nexus.API) in 3794.0715ms
+2026-05-03 11:27:53.344 +03:00 [INF] Executed action Nexus.API.Controllers.ProductsController.GetProducts (Nexus.API) in 3792.3233ms
+2026-05-03 11:27:53.347 +03:00 [INF] Executed endpoint 'Nexus.API.Controllers.ProductsController.GetProducts (Nexus.API)'
+2026-05-03 11:27:53.348 +03:00 [INF] Executed endpoint 'Nexus.API.Controllers.ProductsController.GetProducts (Nexus.API)'
+2026-05-03 11:27:53.351 +03:00 [INF] HTTP GET /api/products responded 200 in 9237.8891 ms
+2026-05-03 11:27:53.351 +03:00 [INF] HTTP GET /api/products responded 200 in 9030.8172 ms
+2026-05-03 11:27:53.360 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7124/api/products - 200 null application/json; charset=utf-8 9049.7316ms
+2026-05-03 11:27:53.360 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7124/api/products - 499 null application/json; charset=utf-8 9349.8449ms
+2026-05-03 11:28:13.312 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7124/api/products - null null
+2026-05-03 11:28:13.319 +03:00 [INF] CORS policy execution successful.
+2026-05-03 11:28:13.326 +03:00 [INF] Executing endpoint 'Nexus.API.Controllers.ProductsController.GetProducts (Nexus.API)'
+2026-05-03 11:28:13.329 +03:00 [INF] Route matched with {action = "GetProducts", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Nexus.API.Helpers.Pagination`1[Nexus.API.Dtos.ProductToReturnDto]]] GetProducts(Nexus.Domain.Specifications.ProductSpecParams) on controller Nexus.API.Controllers.ProductsController (Nexus.API).
+2026-05-03 11:28:13.418 +03:00 [INF] Executing ContentResult with HTTP Response ContentType of application/json
+2026-05-03 11:28:13.423 +03:00 [INF] Executed action Nexus.API.Controllers.ProductsController.GetProducts (Nexus.API) in 89.8169ms
+2026-05-03 11:28:13.427 +03:00 [INF] Executed endpoint 'Nexus.API.Controllers.ProductsController.GetProducts (Nexus.API)'
+2026-05-03 11:28:13.428 +03:00 [INF] HTTP GET /api/products responded 200 in 110.2470 ms
+2026-05-03 11:28:13.433 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7124/api/products - 200 1176 application/json 121.0429ms
+2026-05-03 11:28:35.280 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7124/api/products - null null
+2026-05-03 11:28:35.285 +03:00 [INF] CORS policy execution successful.
+2026-05-03 11:28:35.287 +03:00 [INF] Executing endpoint 'Nexus.API.Controllers.ProductsController.GetProducts (Nexus.API)'
+2026-05-03 11:28:35.289 +03:00 [INF] Route matched with {action = "GetProducts", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Nexus.API.Helpers.Pagination`1[Nexus.API.Dtos.ProductToReturnDto]]] GetProducts(Nexus.Domain.Specifications.ProductSpecParams) on controller Nexus.API.Controllers.ProductsController (Nexus.API).
+2026-05-03 11:28:35.299 +03:00 [INF] Executing ContentResult with HTTP Response ContentType of application/json
+2026-05-03 11:28:35.301 +03:00 [INF] Executed action Nexus.API.Controllers.ProductsController.GetProducts (Nexus.API) in 6.7722ms
+2026-05-03 11:28:35.304 +03:00 [INF] Executed endpoint 'Nexus.API.Controllers.ProductsController.GetProducts (Nexus.API)'
+2026-05-03 11:28:35.306 +03:00 [INF] HTTP GET /api/products responded 200 in 21.6145 ms
+2026-05-03 11:28:35.311 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7124/api/products - 200 1176 application/json 31.8802ms
+2026-05-03 11:30:07.081 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7124/api/products - null null
+2026-05-03 11:30:07.093 +03:00 [INF] CORS policy execution successful.
+2026-05-03 11:30:07.095 +03:00 [INF] Executing endpoint 'Nexus.API.Controllers.ProductsController.GetProducts (Nexus.API)'
+2026-05-03 11:30:07.097 +03:00 [INF] Route matched with {action = "GetProducts", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Nexus.API.Helpers.Pagination`1[Nexus.API.Dtos.ProductToReturnDto]]] GetProducts(Nexus.Domain.Specifications.ProductSpecParams) on controller Nexus.API.Controllers.ProductsController (Nexus.API).
+2026-05-03 11:30:07.107 +03:00 [INF] Executing ContentResult with HTTP Response ContentType of application/json
+2026-05-03 11:30:07.110 +03:00 [INF] Executed action Nexus.API.Controllers.ProductsController.GetProducts (Nexus.API) in 7.3126ms
+2026-05-03 11:30:07.113 +03:00 [INF] Executed endpoint 'Nexus.API.Controllers.ProductsController.GetProducts (Nexus.API)'
+2026-05-03 11:30:07.116 +03:00 [INF] HTTP GET /api/products responded 200 in 22.8061 ms
+2026-05-03 11:30:07.119 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7124/api/products - 200 1176 application/json 38.8579ms
+2026-05-03 11:31:15.492 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7124/api/products - null null
+2026-05-03 11:31:15.519 +03:00 [INF] Executing endpoint 'Nexus.API.Controllers.ProductsController.GetProducts (Nexus.API)'
+2026-05-03 11:31:15.521 +03:00 [INF] Route matched with {action = "GetProducts", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Nexus.API.Helpers.Pagination`1[Nexus.API.Dtos.ProductToReturnDto]]] GetProducts(Nexus.Domain.Specifications.ProductSpecParams) on controller Nexus.API.Controllers.ProductsController (Nexus.API).
+2026-05-03 11:31:15.528 +03:00 [INF] Executing ContentResult with HTTP Response ContentType of application/json
+2026-05-03 11:31:15.531 +03:00 [INF] Executed action Nexus.API.Controllers.ProductsController.GetProducts (Nexus.API) in 6.028ms
+2026-05-03 11:31:15.534 +03:00 [INF] Executed endpoint 'Nexus.API.Controllers.ProductsController.GetProducts (Nexus.API)'
+2026-05-03 11:31:15.536 +03:00 [INF] HTTP GET /api/products responded 200 in 17.0616 ms
+2026-05-03 11:31:15.541 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7124/api/products - 200 1176 application/json 49.2807ms
+2026-05-03 11:31:15.698 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7124/favicon.ico - null null
+2026-05-03 11:31:15.735 +03:00 [INF] HTTP GET /favicon.ico responded 404 in 30.3554 ms
+2026-05-03 11:31:15.740 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7124/favicon.ico - 404 0 null 42.6669ms
+2026-05-03 11:31:15.750 +03:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET https://localhost:7124/favicon.ico, Response status code: 404

@@ -1,0 +1,123 @@
+<!-- شريط الإعلانات العلوي -->
+<div class="bg-dark text-white text-center py-2 fs-7 fw-medium fixed-top" style="z-index: 1040; letter-spacing: 1px;">
+    🎉 FREE SHIPPING ON ALL ORDERS OVER $100 & FREE RETURNS
+</div>
+
+<!-- الـ Navbar الأساسي -->
+<nav class="navbar navbar-expand-md navbar-light bg-white border-bottom shadow-sm fixed-top py-3" style="top: 35px; z-index: 1030;">
+    <div class="container d-flex justify-content-between align-items-center">
+
+        <!-- اللوجو -->
+        <a class="navbar-brand d-flex align-items-center m-0" routerLink="/" style="cursor: pointer;">
+            <i class="bi bi-hexagon-fill text-primary fs-2 me-2"></i>
+            <span class="fw-bolder fs-4 text-dark" style="letter-spacing: 2px;">NEXUS</span>
+        </a>
+
+        <!-- الروابط -->
+        <ul class="navbar-nav flex-row gap-4 fs-6 fw-semibold m-0 d-none d-md-flex">
+            <li class="nav-item">
+                <a class="nav-link text-dark" routerLink="/" routerLinkActive="text-primary" [routerLinkActiveOptions]="{exact: true}">Home</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-dark" routerLink="/shop" routerLinkActive="text-primary">Shop</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-dark" routerLink="/contact" routerLinkActive="text-primary">Contact</a>
+            </li>
+        </ul>
+
+        <!-- السلة وتسجيل الدخول -->
+        <div class="d-flex align-items-center gap-3">
+
+            <!-- أيقونة السلة (تفتح الـ Offcanvas) -->
+            <a class="position-relative text-dark text-decoration-none me-4" style="cursor: pointer;" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas">
+                <i class="bi bi-cart3 fs-4"></i>
+                <span class="badge rounded-pill bg-danger position-absolute top-0 start-100 translate-middle shadow-sm"
+                      *ngIf="(basketService.basketSource$ | async) as basket" style="font-size: 0.65em;">
+                    {{ getCount(basket.items) }}
+                </span>
+            </a>
+
+            <ng-container *ngIf="(accountService.currentUser$ | async) === null">
+                <a routerLink="/account/login" class="btn btn-outline-dark px-4 rounded-pill fw-semibold d-none d-md-block">Login</a>
+                <a routerLink="/account/register" class="btn btn-primary px-4 rounded-pill fw-semibold">Sign up</a>
+            </ng-container>
+
+            <ng-container *ngIf="accountService.currentUser$ | async as user">
+                <div class="dropdown ms-3 d-inline-block">
+                    <span class="text-dark me-3 fw-medium d-none d-md-inline">Hi, <strong class="text-primary">{{user.displayName}}</strong></span>
+
+                    <!-- زرار لوحة الإدارة يظهر للأدمن فقط -->
+                    <a *ngIf="isAdmin$ | async" routerLink="/admin" class="btn btn-dark btn-sm me-2 rounded-pill shadow-sm fw-medium border">
+                        <i class="bi bi-shield-lock me-1"></i> Admin
+                    </a>
+
+                    <a routerLink="/orders" class="btn btn-light btn-sm me-2 rounded-pill shadow-sm fw-medium border">
+                        <i class="bi bi-box-seam me-1"></i> Orders
+                    </a>
+
+                    <button (click)="accountService.logout()" class="btn btn-danger btn-sm rounded-pill px-3 shadow-sm fw-medium">Logout</button>
+                </div>
+            </ng-container>
+        </div>
+
+    </div>
+</nav>
+
+<!-- ============================================== -->
+<!-- Offcanvas Cart (الشريحة الجانبية للسلة) -->
+<!-- ============================================== -->
+<div class="offcanvas offcanvas-end shadow" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel" style="width: 400px; z-index: 1050;">
+    <div class="offcanvas-header border-bottom py-4">
+        <h5 class="offcanvas-title fw-bold" id="cartOffcanvasLabel"><i class="bi bi-bag-check me-2 text-primary"></i>Your Shopping Cart</h5>
+        <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+
+    <div class="offcanvas-body d-flex flex-column p-0 bg-light">
+
+        <!-- لو הסلة فاضية -->
+        <div class="text-center p-5 mt-5" *ngIf="(basketService.basketSource$ | async) === null || (basketService.basketSource$ | async)?.items?.length === 0">
+            <i class="bi bi-cart-x text-muted opacity-25" style="font-size: 5rem;"></i>
+            <h5 class="mt-4 fw-bold text-muted">Your cart is empty</h5>
+            <p class="text-muted small mb-4">Looks like you haven't added any items to your cart yet.</p>
+            <button class="btn btn-outline-primary px-4 rounded-pill fw-bold" data-bs-dismiss="offcanvas" routerLink="/shop">Start Shopping</button>
+        </div>
+
+        <!-- لو فيها منتجات -->
+        <ng-container *ngIf="(basketService.basketSource$ | async) as basket">
+            <div class="overflow-auto flex-grow-1 p-3 bg-white">
+                <div class="d-flex align-items-center mb-3 pb-3 border-bottom position-relative" *ngFor="let item of basket.items">
+
+                    <i class="bi bi-x-circle-fill text-danger position-absolute top-0 end-0 mt-1 me-1" style="cursor: pointer; opacity: 0.7;" (click)="basketService.removeItemFromBasket(item.id, item.quantity)"></i>
+
+                    <img [src]="item.pictureUrl" alt="{{item.productName}}" class="rounded-3 bg-light p-1 border" style="width: 70px; height: 70px; object-fit: contain; mix-blend-mode: multiply;">
+
+                    <div class="ms-3 flex-grow-1">
+                        <h6 class="mb-1 fw-bold text-truncate" style="max-width: 180px; font-size: 0.9rem;">{{item.productName}}</h6>
+                        <span class="text-primary fw-bolder">{{item.price | currency}}</span>
+                    </div>
+
+                    <div class="d-flex align-items-center bg-light border rounded-pill px-2 py-1 ms-2 shadow-sm">
+                        <i class="bi bi-dash text-muted fs-5" style="cursor: pointer;" (click)="basketService.removeItemFromBasket(item.id)"></i>
+                        <span class="mx-2 fw-bold" style="font-size: 0.9rem;">{{item.quantity}}</span>
+                        <i class="bi bi-plus text-muted fs-5" style="cursor: pointer;" (click)="basketService.incrementItemQuantity(item)"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 border-top bg-white mt-auto shadow-sm">
+                <div class="d-flex justify-content-between mb-3 fw-bolder fs-5 text-dark">
+                    <span>Subtotal:</span>
+                    <span class="text-primary">{{ getSubtotal(basket.items) | currency }}</span>
+                </div>
+                <p class="text-muted small mb-3 text-center">Shipping and taxes calculated at checkout.</p>
+                <button routerLink="/checkout" data-bs-dismiss="offcanvas" class="btn btn-primary w-100 py-3 rounded-pill fw-bold shadow-lg">
+                    Proceed to Checkout <i class="bi bi-arrow-right ms-2"></i>
+                </button>
+                <button routerLink="/basket" data-bs-dismiss="offcanvas" class="btn btn-link text-muted w-100 mt-2 fw-medium text-decoration-none">
+                    View Full Cart
+                </button>
+            </div>
+        </ng-container>
+    </div>
+</div>

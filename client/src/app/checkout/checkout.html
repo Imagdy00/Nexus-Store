@@ -1,0 +1,83 @@
+<div class="container mt-5" style="margin-top: 150px !important;">
+    <div class="row">
+        <div class="col-lg-8">
+            <form [formGroup]="checkoutForm">
+                <!-- 1. Shipping Address -->
+                <div class="card p-4 shadow-sm mb-4 border-0" formGroupName="addressForm">
+                    <h4 class="mb-3 text-primary"><i class="bi bi-geo-alt me-2"></i>Shipping Address</h4>
+                    <div class="row">
+                        <div class="form-group col-md-6 mb-3">
+                            <label class="form-label text-muted">First Name</label>
+                            <input formControlName="firstName" class="form-control bg-light border-0">
+                        </div>
+                        <div class="form-group col-md-6 mb-3">
+                            <label class="form-label text-muted">Last Name</label>
+                            <input formControlName="lastName" class="form-control bg-light border-0">
+                        </div>
+                        <div class="form-group col-12 mb-3">
+                            <label class="form-label text-muted">Street</label>
+                            <input formControlName="street" class="form-control bg-light border-0">
+                        </div>
+                        <div class="form-group col-md-6 mb-3">
+                            <label class="form-label text-muted">City</label>
+                            <input formControlName="city" class="form-control bg-light border-0">
+                        </div>
+                        <div class="form-group col-md-3 mb-3">
+                            <label class="form-label text-muted">State</label>
+                            <input formControlName="state" class="form-control bg-light border-0">
+                        </div>
+                        <div class="form-group col-md-3 mb-3">
+                            <label class="form-label text-muted">Zip Code</label>
+                            <input formControlName="zipCode" class="form-control bg-light border-0">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Delivery Method -->
+                <div class="card p-4 shadow-sm mb-4 border-0" formGroupName="deliveryForm">
+                    <h4 class="mb-3 text-primary"><i class="bi bi-truck me-2"></i>Delivery Method</h4>
+                    <div class="row" *ngIf="deliveryMethods && deliveryMethods.length > 0">
+                        <div class="col-md-6 mb-3" *ngFor="let method of deliveryMethods">
+                            <div class="border rounded p-3 bg-light" [class.border-primary]="checkoutForm.get('deliveryForm.deliveryMethod')?.value == method.id.toString()">
+                                <input type="radio"
+                                       id="{{method.id}}"
+                                       (click)="setShippingPrice(method)"
+                                       value="{{method.id}}"
+                                       formControlName="deliveryMethod"
+                                       class="form-check-input me-2">
+                                <label for="{{method.id}}" class="form-check-label" style="cursor: pointer;">
+                                    <strong>{{method.shortName}} - {{method.price | currency}}</strong>
+                                    <br>
+                                    <span class="text-muted small">{{method.deliveryTime}}</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- 3. Payment Details & Order Summary -->
+        <div class="col-lg-4">
+            <div class="shadow-sm rounded bg-white">
+                <app-order-summary></app-order-summary>
+
+                <div class="p-4 border-top">
+                    <h5 class="text-primary mb-3"><i class="bi bi-credit-card me-2"></i>Payment Details</h5>
+
+                    <!-- المربع السحري اللي Stripe هيرسم جواه حقول الفيزا -->
+                    <div #cardElement class="form-control p-3 mb-3 bg-light border-0 shadow-sm" style="min-height: 50px;"></div>
+
+                    <!-- عرض الأخطاء لو اليوزر كتب رقم فيزا غلط -->
+                    <span class="text-danger d-block mb-3 fw-bold small" *ngIf="cardErrors"><i class="bi bi-exclamation-circle me-1"></i>{{cardErrors}}</span>
+
+                    <!-- زرار الدفع النهائي -->
+                    <button type="button" (click)="submitOrder()" [disabled]="checkoutForm.invalid || loading" class="btn btn-primary w-100 py-3 shadow-sm fw-bold">
+                        <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+                        Pay {{ (basketService.basketSource$ | async)?.shippingPrice || 0 | currency }} & Submit
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

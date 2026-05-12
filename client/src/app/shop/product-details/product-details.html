@@ -1,0 +1,75 @@
+<div class="container" style="margin-top: 130px; margin-bottom: 80px;">
+
+    <!-- حالة التحميل -->
+    <div *ngIf="!product" class="d-flex justify-content-center align-items-center" style="height: 50vh;">
+        <div class="spinner-grow text-primary" role="status" style="width: 3rem; height: 3rem;">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+
+    <!-- عرض المنتج -->
+    <div class="row gx-5 align-items-center" *ngIf="product">
+
+        <!-- الجزء الشمال: معرض الصور (Gallery) -->
+        <div class="col-lg-6 mb-5 mb-lg-0">
+            <div class="p-5 text-center rounded-4 shadow-sm" style="background-color: #f8f9fa;">
+                <img [src]="product.pictureUrl" alt="{{product.name}}" class="img-fluid w-100" style="object-fit: contain; max-height: 450px; mix-blend-mode: multiply; transition: transform 0.4s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+            </div>
+        </div>
+
+        <!-- الجزء اليمين: معلومات المنتج -->
+        <div class="col-lg-6">
+
+            <!-- تصنيفات صغيرة فوق الاسم -->
+            <div class="d-flex gap-2 mb-3">
+                <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill fw-bold text-uppercase" style="letter-spacing: 1px;">
+                    {{product.brandName}}
+                </span>
+                <span class="badge bg-secondary bg-opacity-10 text-secondary px-3 py-2 rounded-pill fw-bold text-uppercase" style="letter-spacing: 1px;">
+                    {{product.categoryName}}
+                </span>
+            </div>
+
+            <!-- اسم وسعر المنتج -->
+            <h1 class="display-5 fw-bolder text-dark mb-2">{{product.name}}</h1>
+            <h2 class="text-primary fw-bold mb-4">{{product.price | currency}}</h2>
+
+            <hr class="my-4 opacity-25">
+
+            <!-- الوصف -->
+            <h5 class="fw-bold text-dark mb-3">Product Description</h5>
+            <p class="text-muted lh-lg mb-5 fs-6">{{product.description}}</p>
+
+            <!-- أدوات الشراء (الكمية + السلة) -->
+            <div class="d-flex flex-column flex-sm-row gap-3 mt-4">
+
+                <!-- التحكم في الكمية -->
+                <div class="d-flex align-items-center justify-content-between border rounded-pill px-3 py-2 bg-white shadow-sm" style="width: 150px;">
+                    <button class="btn btn-link text-dark p-0 text-decoration-none" (click)="decrementQuantity()">
+                        <i class="bi bi-dash fs-4"></i>
+                    </button>
+                    <span class="fw-bold fs-5 px-3">{{quantity}}</span>
+                    <button class="btn btn-link text-dark p-0 text-decoration-none" (click)="incrementQuantity()">
+                        <i class="bi bi-plus fs-4"></i>
+                    </button>
+                </div>
+
+                <!-- زرار الإضافة للسلة -->
+                <button (click)="updateBasket()" class="btn btn-primary btn-lg rounded-pill px-5 shadow-sm fw-bold flex-grow-1 flex-sm-grow-0 d-flex align-items-center justify-content-center" style="transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <i class="bi bi-cart-plus-fill me-2 fs-4"></i> Add to Cart
+                </button>
+            </div>
+
+            <!-- معلومات الشحن (Optional Trust Badges) -->
+            <div class="mt-5 bg-light p-4 rounded-4 d-flex gap-4">
+                <div class="d-flex align-items-center text-muted small fw-semibold">
+                    <i class="bi bi-truck fs-4 text-primary me-2"></i> Free Delivery
+                </div>
+                <div class="d-flex align-items-center text-muted small fw-semibold">
+                    <i class="bi bi-arrow-return-left fs-4 text-primary me-2"></i> Free Returns
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

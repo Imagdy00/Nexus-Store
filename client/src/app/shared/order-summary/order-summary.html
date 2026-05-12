@@ -1,0 +1,17 @@
+<div class="bg-light px-4 py-3 text-uppercase font-weight-bold">Order Summary</div>
+<div class="p-4">
+    <ul class="list-unstyled mb-4" *ngIf="(basket$ | async) as basket">
+        <li class="d-flex justify-content-between py-3 border-bottom">
+            <strong class="text-muted">Order subtotal</strong>
+            <strong>{{ calculateSubtotal(basket.items) | currency }}</strong>
+        </li>
+        <li class="d-flex justify-content-between py-3 border-bottom">
+            <strong class="text-muted">Shipping and handling</strong>
+            <strong>{{ basket.shippingPrice | currency }}</strong>
+        </li>
+        <li class="d-flex justify-content-between py-3 border-bottom">
+            <strong class="text-muted">Total</strong>
+            <strong class="text-primary">{{ (calculateSubtotal(basket.items) + basket.shippingPrice) | currency }}</strong>
+        </li>
+    </ul>
+</div>

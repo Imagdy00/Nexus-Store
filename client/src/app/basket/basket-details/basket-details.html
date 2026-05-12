@@ -1,0 +1,65 @@
+<div class="container mt-5" style="margin-top: 150px !important;">
+    <div *ngIf="(basket$ | async) === null">
+        <p class="alert alert-info">There are no items in your basket</p>
+    </div>
+
+    <div *ngIf="basket$ | async as basket">
+        <div class="pb-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 py-5 mb-1">
+                        <div class="table-responsive">
+                            <table class="table table-borderless">
+                                <thead class="border-bottom">
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Price</th>
+                                        <th>Quantity</th>
+                                        <th>Total</th>
+                                        <th>Remove</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let item of basket.items" class="border-bottom">
+                                        <th class="align-middle">
+                                            <div class="p-2 d-flex align-items-center">
+                                                <img [src]="item.pictureUrl" alt="{{item.productName}}" class="img-fluid" style="max-height: 50px;">
+                                                <h5 class="ms-3 mb-0 text-dark">{{item.productName}}</h5>
+                                            </div>
+                                        </th>
+                                        <td class="align-middle"><strong>{{item.price | currency}}</strong></td>
+                                        <td class="align-middle">
+                                            <div class="d-flex align-items-center">
+                                                <i (click)="decrementQuantity(item)" class="bi bi-dash-circle text-warning me-2" style="cursor: pointer; font-size: 1.5em;"></i>
+                                                <span class="font-weight-bold" style="font-size: 1.2em;">{{item.quantity}}</span>
+                                                <i (click)="incrementQuantity(item)" class="bi bi-plus-circle text-warning ms-2" style="cursor: pointer; font-size: 1.5em;"></i>
+                                            </div>
+                                        </td>
+                                        <td class="align-middle"><strong>{{item.price * item.quantity | currency}}</strong></td>
+                                        <td class="align-middle text-center">
+                                            <a (click)="removeBasketItem(item)" class="text-danger">
+                                                <i class="bi bi-trash" style="font-size: 1.5em; cursor: pointer;"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-6 offset-6">
+                        <div class="bg-light px-4 py-3 text-uppercase font-weight-bold">Order Summary </div>
+                        <div class="p-4">
+                            <!-- التعديل هنا: إضافة routerLink للتوجه لصفحة الشراء -->
+                            <button routerLink="/checkout" class="btn btn-outline-primary py-2 w-100">
+                                Proceed to checkout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

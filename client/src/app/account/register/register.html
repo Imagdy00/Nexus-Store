@@ -1,0 +1,63 @@
+<div class="container-fluid p-0" style="margin-top: 80px; min-height: calc(100vh - 80px);">
+    <div class="row g-0 h-100 align-items-center flex-row-reverse"> <!-- عكسنا الاتجاه -->
+
+        <!-- الجزء اليمين (الصورة) -->
+        <div class="col-lg-6 d-none d-lg-block position-relative bg-dark" style="height: calc(100vh - 80px); overflow: hidden;">
+            <div class="position-absolute w-100 h-100 bg-primary" style="opacity: 0.6; z-index: 1; mix-blend-mode: multiply;"></div>
+            <img src="images/register-bg.jpg" class="w-100 h-100" style="object-fit: cover;" alt="Register Background" onerror="this.src='https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1000&auto=format&fit=crop'">
+
+            <div class="position-absolute top-50 start-50 translate-middle text-center text-white z-2 w-75">
+                <i class="bi bi-stars mb-3 d-inline-block" style="font-size: 4rem;"></i>
+                <h1 class="display-4 fw-bold mb-3">Join the Club!</h1>
+                <p class="lead fs-5">Create an account to start shopping our exclusive collections with fast delivery.</p>
+            </div>
+        </div>
+
+        <!-- الجزء الشمال (الفورمة) -->
+        <div class="col-lg-6 col-12 d-flex justify-content-center align-items-center p-5">
+            <div class="w-100" style="max-width: 450px;">
+
+                <div class="mb-5">
+                    <h2 class="fw-bold text-dark mb-2">Create Account</h2>
+                    <p class="text-muted">Fill in your details to get started.</p>
+                </div>
+
+                <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+                    <div class="form-floating mb-4">
+                        <input formControlName="displayName" type="text" class="form-control rounded-4 bg-light border-0 px-4" id="displayName" placeholder="Display Name" style="height: 60px;">
+                        <label for="displayName" class="text-muted ms-2">Display Name</label>
+                        <span class="text-danger small ms-2 mt-1 d-block" *ngIf="registerForm.get('displayName')?.invalid && registerForm.get('displayName')?.touched">
+                            Display name is required.
+                        </span>
+                    </div>
+
+                    <div class="form-floating mb-4">
+                        <input formControlName="email" type="email" class="form-control rounded-4 bg-light border-0 px-4" id="regEmail" placeholder="name@example.com" style="height: 60px;">
+                        <label for="regEmail" class="text-muted ms-2">Email address</label>
+                        <span class="text-danger small ms-2 mt-1 d-block" *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+                            Please enter a valid email.
+                        </span>
+                    </div>
+
+                    <div class="form-floating mb-5">
+                        <input formControlName="password" type="password" class="form-control rounded-4 bg-light border-0 px-4" id="regPassword" placeholder="Password" style="height: 60px;">
+                        <label for="regPassword" class="text-muted ms-2">Password</label>
+                        <span class="text-danger small ms-2 mt-1 d-block" *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+                            Password must be at least 6 characters and complex.
+                        </span>
+                    </div>
+
+                    <button [disabled]="registerForm.invalid" class="btn btn-primary w-100 rounded-pill py-3 fw-bold fs-5 shadow-sm" type="submit">
+                        Create Account <i class="bi bi-person-plus ms-2"></i>
+                    </button>
+
+                    <p class="text-center text-muted mt-4">
+                        Already have an account? <a routerLink="/account/login" class="text-primary fw-bold text-decoration-none">Sign in</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
