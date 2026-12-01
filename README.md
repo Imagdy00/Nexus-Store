@@ -4,9 +4,11 @@ Full-stack e-commerce app. ASP.NET Core 8 Web API on the back end, Angular on th
 
 ## Screenshots
 
-| Shop | Basket | Admin dashboard |
-|---|---|---|
-| ![Shop](screenshots/shop-page.png) | ![Basket](screenshots/basket.png) | ![Admin](screenshots/admin-dashboard.png) |
+![Shop page](screenshots/shop-page.png)
+
+| Basket | Admin dashboard |
+|---|---|
+| ![Basket](screenshots/basket.png) | ![Admin dashboard](screenshots/admin-dashboard.png) |
 
 ## Features
 
