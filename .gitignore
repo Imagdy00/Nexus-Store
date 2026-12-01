@@ -11,3 +11,5 @@ dist/
 node_modules/
 .angular/
 .sass-cache/
+# Serilog file logs
+Nexus.API/Logs/
